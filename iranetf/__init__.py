@@ -23,4 +23,5 @@ async def _get(
     url: str,
     **kwargs: _Unpack[_RequestOptions],
 ) -> _ClientResponse:
+    kwargs['ssl'] = ssl
     return await session_manager.request(method='get', url=url, **kwargs)
