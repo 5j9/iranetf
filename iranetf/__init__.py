@@ -5,6 +5,7 @@ from logging import getLogger as _get_logger
 from aiohttp import (
     ClientResponse as _ClientResponse,
 )
+from aiohttp.typedefs import Query as _Query
 from aiohutils.session import SessionManager
 
 session_manager = SessionManager()
@@ -19,7 +20,9 @@ class RegNoError(KeyError):
 
 
 async def _get(
-    url: str, params: dict | None = None, cookies: dict | None = None
+    url: str,
+    params: _Query,
+    cookies: dict | None = None,
 ) -> _ClientResponse:
     return await session_manager.request(
         'get', url, ssl=ssl, cookies=cookies, params=params
