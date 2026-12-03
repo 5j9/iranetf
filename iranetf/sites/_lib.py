@@ -34,7 +34,7 @@ class BaseSite(Protocol):
 
     _aa_keys: ClassVar[set[str]]
 
-    def __init__(self, url: str, portfolio_id: str = ''):
+    def __init__(self, url: str, portfolio_id: str = '') -> None:
         assert url[-1] == '/', f'the url must end with `/` {url=}'
         self.url = url
         self.portfolio_id = portfolio_id
@@ -42,29 +42,27 @@ class BaseSite(Protocol):
     async def _api(self, api_name: str | None = None) -> str:
         return self.url
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"{type(self).__name__}('{self.url}')"
 
-    def __eq__(self, value):
-        try:
+    def __eq__(self, value: object) -> bool:
+        if isinstance(value, BaseSite):
             return (
                 value.url == self.url
                 and value.portfolio_id == self.portfolio_id
                 and type(self) is type(value)
             )
-        except AttributeError:
-            return NotImplemented
+        return NotImplemented
 
     async def _json(
         self,
         path: str,
         *,
-        params: dict | None = None,
-        cookies: dict | None = None,
         df: bool = False,
         api_name: str | None = None,
+        **kwargs: Any,
     ) -> Any:
-        r = await _get(await self._api(api_name) + path, params, cookies)
+        r = await _get(await self._api(api_name) + path, **kwargs)
         self.last_response = r
         content = await r.read()
         j = loads(content)
@@ -102,7 +100,7 @@ class BaseSite(Protocol):
             )
             return to_site[l18]
 
-    def _check_aa_keys(self, d: dict):
+    def _check_aa_keys(self, d: dict) -> None:
         if d.keys() <= self._aa_keys:
             return
         logger.warning(
@@ -110,7 +108,7 @@ class BaseSite(Protocol):
         )
 
     @staticmethod
-    async def from_url(url: str):
+    async def from_url(url: str) -> BaseSite:
         from iranetf import sites
 
         content = await _read(url)

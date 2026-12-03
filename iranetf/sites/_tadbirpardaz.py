@@ -132,7 +132,7 @@ class BaseTadbirPardaz(BaseSite):
         ) / 100.0
 
     async def nav_history(
-        self, *, from_: date = date(1970, 1, 1), to: date, basket_id=0
+        self, *, from_: date = date(1970, 1, 1), to: date, basket_id: int = 0
     ) -> pl.LazyFrame:
         """
         Fetches historical NAV raw matrix blocks via automated page streaming loops.
@@ -363,7 +363,9 @@ class TadbirPardaz(BaseTadbirPardaz):
 
 
 class TadbirPardazMultiNAV(TadbirPardaz):
-    async def _json(self, path: str, params: dict | None = None, **kwa) -> Any:
+    async def _json(
+        self, path: str, params: dict | None = None, **kwa: Any
+    ) -> Any:
         return await super()._json(
             path,
             params=(params or {}) | {'basketId': self.portfolio_id},

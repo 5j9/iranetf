@@ -45,7 +45,7 @@ class FundData(TypedDict):
 
 
 class BaseRayanHamafza(BaseSite):
-    def __init__(self, url: str, portfolio_id: str = '1'):
+    def __init__(self, url: str, portfolio_id: str = '1') -> None:
         assert portfolio_id
         super().__init__(url, portfolio_id)
 
@@ -57,7 +57,7 @@ class BaseRayanHamafza(BaseSite):
     _dividend_history_path: str
     _dividend_history_data_key: str | None
 
-    async def _json(self, path, **kwa) -> Any:
+    async def _json(self, path: str, **kwa: Any) -> Any:
         return await super()._json(f'{self._api_path}{path}', **kwa)
 
     async def navps_history(self) -> pl.LazyFrame:

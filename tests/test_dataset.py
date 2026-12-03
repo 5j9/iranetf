@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from types import SimpleNamespace
+from typing import Any, Protocol
 
 import polars as pl
 import pytest
+from pytest import MonkeyPatch
 
 # Adjust to your actual module path.
 from iranetf.dataset.update import (
@@ -39,11 +42,16 @@ def _fit_height(base: dict, height: int) -> dict:
     return out
 
 
+class MockUrlTypeFixture(Protocol):
+    table: dict[str, tuple[str | None, str | None]]
+    calls: list[str]
+
+
 @pytest.fixture
-def mock_url_type(monkeypatch):
+def mock_url_type(monkeypatch: MonkeyPatch) -> MockUrlTypeFixture:
     ns = SimpleNamespace(table={}, calls=[])
 
-    async def fake_url_type(domain: str):
+    async def fake_url_type(domain: str) -> tuple[str | None, str | None]:
         ns.calls.append(domain)
         result = ns.table.get(domain)
         return result if result is not None else (None, None)
@@ -59,7 +67,9 @@ def mock_url_type(monkeypatch):
 # ---------------------------------------------------------------------------
 
 
-async def test_new_fipiran_row_no_ds_url(mock_url_type):
+async def test_new_fipiran_row_no_ds_url(
+    mock_url_type: MockUrlTypeFixture,
+) -> None:
     """No DS URL at all -> FIPIRAN domain is checked exactly once."""
     mock_url_type.table['fip.example'] = _site('TadbirPardaz', 'fip.example')
 
@@ -69,7 +79,9 @@ async def test_new_fipiran_row_no_ds_url(mock_url_type):
     assert mock_url_type.calls == ['fip.example']
 
 
-async def test_ds_url_only_no_fip_domain(mock_url_type):
+async def test_ds_url_only_no_fip_domain(
+    mock_url_type: MockUrlTypeFixture,
+) -> None:
     """DS URL present, no FIPIRAN domain -> only DS checked."""
     mock_url_type.table['ds.example'] = _site('MabnaDP2', 'ds.example')
 
@@ -81,7 +93,9 @@ async def test_ds_url_only_no_fip_domain(mock_url_type):
     assert mock_url_type.calls == ['ds.example']
 
 
-async def test_same_domain_update_existing_false_skips_both(mock_url_type):
+async def test_same_domain_update_existing_false_skips_both(
+    mock_url_type: MockUrlTypeFixture,
+) -> None:
     """Same domain + update_existing=False -> nothing is checked."""
     mock_url_type.table['same.example'] = _site('TadbirPardaz', 'same.example')
 
@@ -93,7 +107,9 @@ async def test_same_domain_update_existing_false_skips_both(mock_url_type):
     assert mock_url_type.calls == []
 
 
-async def test_same_domain_update_existing_true_checks_ds_once(mock_url_type):
+async def test_same_domain_update_existing_true_checks_ds_once(
+    mock_url_type: MockUrlTypeFixture,
+) -> None:
     """Same domain + update_existing=True -> DS checked once, FIPIRAN skipped."""
     mock_url_type.table['same.example'] = _site('TadbirPardaz', 'same.example')
 
@@ -106,10 +122,10 @@ async def test_same_domain_update_existing_true_checks_ds_once(mock_url_type):
 
 
 async def test_same_domain_update_existing_true_ds_fails_does_not_retry(
-    mock_url_type,
-):
+    mock_url_type: MockUrlTypeFixture,
+) -> None:
     """Same domain + update_existing=True + DS failure -> FIPIRAN NOT re-checked."""
-    mock_url_type.table['same.example'] = None  # DS check fails
+    mock_url_type.table['same.example'] = None, None  # DS check fails
 
     result = await _check_ds_then_fipiran(
         'http://same.example/x', 'same.example', update_existing=True
@@ -119,7 +135,9 @@ async def test_same_domain_update_existing_true_ds_fails_does_not_retry(
     assert mock_url_type.calls == ['same.example']  # not twice
 
 
-async def test_different_domains_ds_succeeds(mock_url_type):
+async def test_different_domains_ds_succeeds(
+    mock_url_type: MockUrlTypeFixture,
+) -> None:
     """Different domains -> DS checked first, succeeds, FIPIRAN not consulted."""
     mock_url_type.table['ds.example'] = _site('MabnaDP2', 'ds.example')
 
@@ -131,9 +149,11 @@ async def test_different_domains_ds_succeeds(mock_url_type):
     assert mock_url_type.calls == ['ds.example']
 
 
-async def test_different_domains_ds_fails_fip_succeeds(mock_url_type):
+async def test_different_domains_ds_fails_fip_succeeds(
+    mock_url_type: MockUrlTypeFixture,
+) -> None:
     """Different domains, DS fails -> FIPIRAN attempted in order."""
-    mock_url_type.table['ds.example'] = None
+    mock_url_type.table['ds.example'] = None, None
     mock_url_type.table['fip.example'] = _site('TadbirPardaz', 'fip.example')
 
     result = await _check_ds_then_fipiran(
@@ -144,9 +164,11 @@ async def test_different_domains_ds_fails_fip_succeeds(mock_url_type):
     assert mock_url_type.calls == ['ds.example', 'fip.example']
 
 
-async def test_different_domains_update_existing_true_order(mock_url_type):
+async def test_different_domains_update_existing_true_order(
+    mock_url_type: MockUrlTypeFixture,
+) -> None:
     """Same as above but with update_existing=True: DS then FIPIRAN."""
-    mock_url_type.table['ds.example'] = None
+    mock_url_type.table['ds.example'] = None, None
     mock_url_type.table['fip.example'] = _site('RayanHamafza2', 'fip.example')
 
     result = await _check_ds_then_fipiran(
@@ -157,10 +179,10 @@ async def test_different_domains_update_existing_true_order(mock_url_type):
     assert mock_url_type.calls == ['ds.example', 'fip.example']
 
 
-async def test_both_fail(mock_url_type):
+async def test_both_fail(mock_url_type: MockUrlTypeFixture) -> None:
     """Different domains, both fail -> (None, None), both tried in order."""
-    mock_url_type.table['ds.example'] = None
-    mock_url_type.table['fip.example'] = None
+    mock_url_type.table['ds.example'] = None, None
+    mock_url_type.table['fip.example'] = None, None
 
     result = await _check_ds_then_fipiran(
         'http://ds.example/x', 'fip.example', update_existing=False
@@ -170,7 +192,9 @@ async def test_both_fail(mock_url_type):
     assert mock_url_type.calls == ['ds.example', 'fip.example']
 
 
-async def test_unparseable_ds_url_skips_ds_check(mock_url_type):
+async def test_unparseable_ds_url_skips_ds_check(
+    mock_url_type: MockUrlTypeFixture,
+) -> None:
     """If the DS URL has no //host/ pattern, DS domain is None; skip DS check."""
     mock_url_type.table['fip.example'] = _site('TadbirPardaz', 'fip.example')
 
@@ -187,9 +211,9 @@ async def test_unparseable_ds_url_skips_ds_check(mock_url_type):
 # ---------------------------------------------------------------------------
 # _add_ds_url tests
 # ---------------------------------------------------------------------------
-def _fipiran_df(**overrides) -> pl.DataFrame:
+def _fipiran_df(**overrides: Sequence) -> pl.DataFrame:
     """Minimal FIPIRAN-shaped frame used by _add_ds_url."""
-    base = {
+    base: dict[str, Sequence[Any]] = {
         'reg_no': ['R1'],
         'group_id': [1],
         'l18': ['AAA'],
@@ -200,9 +224,9 @@ def _fipiran_df(**overrides) -> pl.DataFrame:
     return pl.DataFrame(_fit_height(base, height))
 
 
-def _ds_df(**overrides) -> pl.DataFrame:
+def _ds_df(**overrides: Sequence[Any]) -> pl.DataFrame:
     """Minimal dataset-shaped frame used by _add_ds_url."""
-    base = {
+    base: dict[str, Sequence[Any]] = {
         'reg_no': ['R1'],
         'group_id': [1],
         'url': ['http://ds.example/'],
@@ -212,7 +236,7 @@ def _ds_df(**overrides) -> pl.DataFrame:
     return pl.DataFrame(_fit_height(base, height))
 
 
-def test_add_ds_url_primary_match():
+def test_add_ds_url_primary_match() -> None:
     """(reg_no, group_id) match takes precedence over any fallback."""
     fip = _fipiran_df(reg_no=['R1', 'R2'], group_id=[1, 2])
     ds = _ds_df(
@@ -227,7 +251,7 @@ def test_add_ds_url_primary_match():
     ]
 
 
-def test_add_ds_url_primary_match_takes_precedence_over_fallback():
+def test_add_ds_url_primary_match_takes_precedence_over_fallback() -> None:
     """
     When (reg_no, group_id) matches, the fallback (unique reg_no) must NOT
     overwrite the primary result, even if the fallback row would also match.
@@ -244,7 +268,7 @@ def test_add_ds_url_primary_match_takes_precedence_over_fallback():
     assert out['ds_url'].to_list() == ['http://primary.example/']
 
 
-def test_add_ds_url_unique_reg_no_fallback():
+def test_add_ds_url_unique_reg_no_fallback() -> None:
     """
     Primary match fails (group_id differs), but reg_no is unique in both
     datasets -> fallback supplies the DS URL.
@@ -259,7 +283,7 @@ def test_add_ds_url_unique_reg_no_fallback():
     assert out['ds_url'].to_list() == ['http://fallback.example/']
 
 
-def test_add_ds_url_non_unique_reg_no_no_fallback():
+def test_add_ds_url_non_unique_reg_no_no_fallback() -> None:
     """
     reg_no is duplicated in the FIPIRAN frame -> fallback must be suppressed
     and no ds_url attached even if primary (reg_no, group_id) fails.
@@ -274,7 +298,7 @@ def test_add_ds_url_non_unique_reg_no_no_fallback():
     assert out['ds_url'].to_list() == [None, None]
 
 
-def test_add_ds_url_non_unique_reg_no_in_ds_no_fallback():
+def test_add_ds_url_non_unique_reg_no_in_ds_no_fallback() -> None:
     """
     reg_no is duplicated in the DS frame -> fallback must be suppressed.
     """
@@ -288,7 +312,7 @@ def test_add_ds_url_non_unique_reg_no_in_ds_no_fallback():
     assert out['ds_url'].to_list() == [None]
 
 
-def test_add_ds_url_no_match_returns_null():
+def test_add_ds_url_no_match_returns_null() -> None:
     """Completely disjoint reg_no -> ds_url is null."""
     fip = _fipiran_df(reg_no=['R1'], group_id=[1])
     ds = _ds_df(reg_no=['R9'], group_id=[1], url=['http://x.example/'])
@@ -296,7 +320,7 @@ def test_add_ds_url_no_match_returns_null():
     assert out['ds_url'].to_list() == [None]
 
 
-def test_add_ds_url_preserves_fipiran_columns():
+def test_add_ds_url_preserves_fipiran_columns() -> None:
     """Output keeps all FIPIRAN columns and adds a single ds_url column."""
     fip = _fipiran_df(reg_no=['R1'], group_id=[1], l18=['AAA'])
     ds = _ds_df()
@@ -305,7 +329,7 @@ def test_add_ds_url_preserves_fipiran_columns():
     assert out['l18'].to_list() == ['AAA']
 
 
-def test_add_ds_url_multiple_rows_mixed_matching():
+def test_add_ds_url_multiple_rows_mixed_matching() -> None:
     """Mix of primary matches, fallback matches, and misses in one frame."""
     fip = _fipiran_df(
         reg_no=['R1', 'R2', 'R3'],
@@ -325,7 +349,7 @@ def test_add_ds_url_multiple_rows_mixed_matching():
     ]
 
 
-def test_add_ds_url_null_urls_and_domains_not_applicable():
+def test_add_ds_url_null_urls_and_domains_not_applicable() -> None:
     """
     _add_ds_url only operates on reg_no/group_id/url; nulls in unrelated
     columns must not affect the result.
@@ -342,7 +366,7 @@ def test_add_ds_url_null_urls_and_domains_not_applicable():
 # ---------------------------------------------------------------------------
 
 
-def test_add_ds_url_duplicate_ds_keys_fan_out():
+def test_add_ds_url_duplicate_ds_keys_fan_out() -> None:
     """
     Regression: if DS contains two rows for the same (reg_no, group_id),
     the primary left-join in _add_ds_url fans out the FIPIRAN frame.
@@ -363,7 +387,7 @@ def test_add_ds_url_duplicate_ds_keys_fan_out():
     )
 
 
-def test_add_ds_url_duplicate_ds_keys_multirow_fip():
+def test_add_ds_url_duplicate_ds_keys_multirow_fip() -> None:
     """
     Same as above, but with multiple fipiran rows so a per-row fan-out is
     visible as a larger-than-2x growth.
@@ -387,14 +411,14 @@ from iranetf.dataset.update import _update_existing_rows_using_fipiran
 
 
 async def test_update_existing_rows_duplicate_fipiran_keys_fan_out(
-    mock_url_type,
-):
+    mock_url_type: MockUrlTypeFixture,
+) -> None:
     # Any domain hit by the code path returns "no site found".
     mock_url_type.table.update(
         {
-            'old.example': None,
-            'new1.example': None,
-            'new2.example': None,
+            'old.example': (None, None),
+            'new1.example': (None, None),
+            'new2.example': (None, None),
         }
     )
 

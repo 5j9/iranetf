@@ -7,14 +7,14 @@ from iranetf.dataset import scan_dataset, sink_dataset
 from iranetf.sites import BaseSite
 
 
-async def get_reg_no(site: BaseSite):
+async def get_reg_no(site: BaseSite) -> str | None:
     try:
         return await site.reg_no()
     except Exception as e:
         logger.error(f'{e!r} on {site}')
 
 
-async def main():
+async def main() -> None:
     # 1. Scan the dataset (returns a LazyFrame)
     lf = scan_dataset()
 

@@ -6,7 +6,7 @@ from fipiran.funds import funds
 from iranetf.dataset import scan_dataset, sink_dataset
 
 
-async def main():
+async def main() -> None:
     ds = scan_dataset()
     funds_lf = await funds()
 

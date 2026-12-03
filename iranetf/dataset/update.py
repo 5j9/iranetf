@@ -366,7 +366,7 @@ def _add_new_items_to_ds(new_items: _DataFrame, ds: _DataFrame) -> _DataFrame:
     return ds
 
 
-async def update_dataset(*, update_existing=False) -> _DataFrame:
+async def update_dataset(*, update_existing: bool = False) -> _DataFrame:
     """Update dataset and return newly found that could not be added."""
     ds = _scan_dataset().drop('site', 'inst').collect()
     fipiran_df = (await _fipiran_data(ds.lazy())).collect()

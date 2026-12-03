@@ -84,7 +84,7 @@ class Nika(BaseSite):
     _oak_api: str
     _hive_api: str
 
-    def __init__(self, url: str, portfolio_id: str = ''):
+    def __init__(self, url: str, portfolio_id: str = '') -> None:
         super().__init__(url, portfolio_id)
 
     async def _api(self, api_name: str | None = None) -> str:
@@ -102,7 +102,7 @@ class Nika(BaseSite):
         setattr(self, cache_key, url)
         return url
 
-    async def _home_info(self):
+    async def _home_info(self) -> dict:
         d = {}
         html = await self._home()
         d['nextjs_flight'] = nextjs_flight = to_nextjs_flight(html)
@@ -254,7 +254,7 @@ class Nika(BaseSite):
             / 100.0
         )
 
-    async def _available_funds(self):
+    async def _available_funds(self) -> Any:
         hi = await self.home_info()
         default_fund = find_value(hi, 'defaultFund')
         assert default_fund is not None

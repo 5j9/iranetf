@@ -25,7 +25,7 @@ async def is_valid(l18: str) -> bool:
     return True
 
 
-async def main():
+async def main() -> None:
     ds = scan_dataset()
 
     # Load all data as Polars LazyFrames

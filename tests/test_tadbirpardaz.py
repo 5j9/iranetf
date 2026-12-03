@@ -2,8 +2,8 @@ from datetime import date
 from unittest.mock import patch
 
 import polars as pl
-from pytest import raises, skip
-from pytest_aiohutils import file, files, validate_dict
+from pytest import LogCaptureFixture, raises, skip
+from pytest_aiohutils import ConfigFixture, file, files, validate_dict
 
 from iranetf.sites import (
     BaseSite,
@@ -17,17 +17,17 @@ tadbir = TadbirPardaz('https://modirfund.ir/')
 
 
 @file('modir_live.json')
-async def test_live_navps():
+async def test_live_navps() -> None:
     await validate_live_navps(tadbir)
 
 
 @file('modir_navps_history.json')
-async def test_navps_history():
+async def test_navps_history() -> None:
     await assert_navps_history(tadbir)
 
 
 @file('empty_navps_history.json')
-async def test_empty_navps_history(test_config):
+async def test_empty_navps_history(test_config: ConfigFixture) -> None:
     if not test_config['OFFLINE_MODE']:
         raise skip('not offline')
     site = TadbirPardaz.from_l18('قلک گلد')
@@ -35,7 +35,7 @@ async def test_empty_navps_history(test_config):
 
 
 @file('icpfvc_navps_date_space.json')
-async def test_navps_date_ends_with_space():
+async def test_navps_date_ends_with_space() -> None:
     d = await TadbirPardaz('https://icpfvc.ir/').live_navps()
     validate_dict(d, TPLiveNAVPS)
 
@@ -45,7 +45,7 @@ synergy = BaseSite.from_l18('سینرژی')
 
 
 @files('still.json', 'khodran.json')
-async def test_multinav():
+async def test_multinav() -> None:
     assert isinstance(jaamtala, TadbirPardazMultiNAV)
     assert synergy.url == jaamtala.url
     s_nav = await synergy.live_navps()
@@ -54,7 +54,7 @@ async def test_multinav():
     assert s_nav != j_nav
 
 
-async def test_multinav_hist_path():
+async def test_multinav_hist_path() -> None:
     with (
         patch(
             'iranetf.sites._lib._get', side_effect=NotImplementedError
@@ -64,12 +64,11 @@ async def test_multinav_hist_path():
         await jaamtala.navps_history()
     get_mock.assert_called_once_with(
         f'{jaamtala.url}Chart/TotalNAV',
-        {'type': 'getnavtotal', 'basketId': '3'},
-        None,
+        params={'type': 'getnavtotal', 'basketId': '3'},
     )
 
 
-async def test_multinav_live_navps_path():
+async def test_multinav_live_navps_path() -> None:
     with (
         patch(
             'iranetf.sites._lib._get', side_effect=NotImplementedError
@@ -79,8 +78,7 @@ async def test_multinav_live_navps_path():
         await jaamtala.live_navps()
     get_mock.assert_called_once_with(
         f'{jaamtala.url}Fund/GetETFNAV',
-        {'basketId': '3'},
-        None,
+        params={'basketId': '3'},
     )
 
 
@@ -89,7 +87,7 @@ async def test_multinav_live_navps_path():
     'tp_dividend_history_2.html',
     'tp_dividend_history_3.html',
 )
-async def test_dividend_history():
+async def test_dividend_history() -> None:
     site = BaseSite.from_l18('آفاق')
     assert isinstance(site, TadbirPardaz)
 
@@ -118,7 +116,7 @@ async def test_dividend_history():
     'tp_dividend_history_with_date1.html',
     'tp_dividend_history_with_date2.html',
 )
-async def test_dividend_history_with_dates():
+async def test_dividend_history_with_dates() -> None:
     site = BaseSite.from_l18('امین یکم')
     assert isinstance(site, TadbirPardaz)
 
@@ -130,7 +128,9 @@ async def test_dividend_history_with_dates():
 
 
 @file('tp_invalid_dividend_history.html')
-async def test_invalid_dividend_history_value(test_config):
+async def test_invalid_dividend_history_value(
+    test_config: ConfigFixture,
+) -> None:
     if not test_config['OFFLINE_MODE']:
         raise skip('not offline')
     site = BaseSite.from_l18('آسان')
@@ -156,7 +156,7 @@ EXPECTED_TP_VER = '9.2.5'
 
 
 @file('tadbir_version.html')
-async def test_version():
+async def test_version() -> None:
     assert (await tadbir.version()) == EXPECTED_TP_VER
 
 
@@ -164,7 +164,7 @@ resana: TadbirPardaz = TadbirPardaz.from_l18('رسانا')
 
 
 @file('mofidsectorfund.html')
-async def test_info():
+async def test_info() -> None:
     assert await resana.home_info() == {
         'basketIDs': {
             '1': 'صندوق سرمایه‌گذاری بخشی صنایع مفید',
@@ -184,25 +184,25 @@ async def test_info():
 
 
 @file('mofidsectorfund.html')
-async def test_portfolios():
+async def test_portfolios() -> None:
     ps = await resana.portfolios()
     assert ps['2'] == 'استیل'
 
 
 @file('mofidsectorfund.html')
-async def test_reg_no():
+async def test_reg_no() -> None:
     assert await resana.reg_no() == '12150'
 
 
 @file('derakhshan_aa.json')
-async def test_option_in_asset_allocation(caplog):
+async def test_option_in_asset_allocation(caplog: LogCaptureFixture) -> None:
     site = TadbirPardaz('https://dafund.ir/')
     await site.asset_allocation()
     assert not caplog.records
 
 
 @file('empty_divident_hist.html')
-async def test_empty_divident_hist():
+async def test_empty_divident_hist() -> None:
     site = TadbirPardaz('https://maskanamfund.ir/')
     dt = date(2025, 10, 29)
 
@@ -213,7 +213,7 @@ async def test_empty_divident_hist():
 
 
 @file('navps_history_float.json')
-async def test_navps_history_float(test_config):
+async def test_navps_history_float(test_config: ConfigFixture) -> None:
     if not test_config['OFFLINE_MODE']:
         return
     await TadbirPardaz.from_l18('سها').navps_history()

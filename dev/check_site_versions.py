@@ -4,12 +4,12 @@ from collections import defaultdict
 from aiohttp import ClientConnectorCertificateError
 
 from iranetf.dataset import scan_dataset
-from iranetf.sites import RayanHamafza
+from iranetf.sites import RayanHamafza, TadbirPardaz
 
 ds = scan_dataset()
 
 
-async def check_version(site):
+async def check_version(site: TadbirPardaz) -> tuple[TadbirPardaz, str]:
     version = await site.version()
     return (site, version)
 
@@ -17,7 +17,7 @@ async def check_version(site):
 versions = defaultdict(set)
 
 
-async def main():
+async def main() -> None:
     # RayanHamafza does not have version
     sites = [
         s

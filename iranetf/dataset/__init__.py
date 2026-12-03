@@ -4,9 +4,11 @@ from asyncio import (
     gather as _gather,
     sleep as _sleep,
 )
+from collections.abc import Generator as _Generator
 from contextlib import contextmanager as _contextmanager
 from logging import Logger as _Logger
 from pathlib import Path as _Path
+from typing import Any as _Any
 
 from aiohttp import (
     ClientConnectorDNSError as _ClientConnectorDNSError,
@@ -103,7 +105,7 @@ def scan_dataset() -> _LazyFrame:
     )
 
 
-def sink_dataset(ds: _LazyFrame):
+def sink_dataset(ds: _LazyFrame) -> None:
     """
     Processes the LazyFrame pipeline and streams it directly to disk.
     """
@@ -135,8 +137,8 @@ def sink_dataset(ds: _LazyFrame):
     )
 
 
-def _log_and_retry(func):
-    async def wrapper(*args):
+def _log_and_retry[T: _Any](func: T) -> T:
+    async def wrapper(*args: _Any) -> _Any:
         retry = 3
         arg = args[0]
         while True:
@@ -180,11 +182,11 @@ def _log_and_retry(func):
                 _logger.exception(f'{func.__name__}: {arg=}')
                 return
 
-    return wrapper
+    return wrapper  # type: ignore
 
 
 @_contextmanager
-def _set_level(logger: _Logger, level: str | int):
+def _set_level(logger: _Logger, level: str | int) -> _Generator[None, _Any]:
     old = logger.level
     logger.setLevel(level)
     try:
@@ -205,7 +207,7 @@ async def _new_site_type(site: _BaseSite) -> str | None:
 
 
 @_log_and_retry
-async def _check_reg_no(site: _BaseSite, ds_reg_no: str):
+async def _check_reg_no(site: _BaseSite, ds_reg_no: str) -> None:
     try:
         site_reg_no = await site.reg_no()
     except _RegNoError:
@@ -216,7 +218,7 @@ async def _check_reg_no(site: _BaseSite, ds_reg_no: str):
     _logger.error(f'{site_reg_no=} != {ds_reg_no=}')
 
 
-def _assert_url_invariants(ds: _DataFrame):
+def _assert_url_invariants(ds: _DataFrame) -> None:
     # Assert that URLs are clean and do not contain old-style metadata fragments
     assert not ds['url'].str.contains('#').any(), (
         "URLs must not contain '#' fragments"
@@ -233,7 +235,9 @@ def _assert_url_invariants(ds: _DataFrame):
 
 
 @_log_and_retry
-async def _check_portfolio_counts(site: _BaseSite, dataset_ids: set[str]):
+async def _check_portfolio_counts(
+    site: _BaseSite, dataset_ids: set[str]
+) -> None:
     site_portfolios = await site.portfolios()
     site_ids = site_portfolios.keys()
     url = site.url
@@ -246,7 +250,7 @@ async def _check_portfolio_counts(site: _BaseSite, dataset_ids: set[str]):
     _logger.error(f'{url}: Portfolio ID mismatch! {dataset_ids=} {site_ids=}')
 
 
-async def check_dataset(live=False):
+async def check_dataset(live: bool = False) -> None:
     ds = scan_dataset().drop('inst').collect()
     _assert_static_invariants(ds)
 
@@ -260,7 +264,7 @@ async def check_dataset(live=False):
     _warn_about_missing_sites(ds)
 
 
-def _assert_static_invariants(ds):
+def _assert_static_invariants(ds: _DataFrame) -> None:
     _assert_url_invariants(ds)
 
     assert ds['l18'].is_unique().all(), ds.filter(ds['l18'].is_duplicated())
@@ -274,7 +278,7 @@ def _assert_static_invariants(ds):
     _assert_reg_no_to_single_url(ds)
 
 
-def _assert_reg_no_to_single_url(ds):
+def _assert_reg_no_to_single_url(ds: _DataFrame) -> None:
     """Assert that each reg_no maps to only one URL."""
     grouped_check = (
         ds.group_by('reg_no')
@@ -284,14 +288,14 @@ def _assert_reg_no_to_single_url(ds):
     assert grouped_check.is_empty(), grouped_check
 
 
-def _attach_portfolio_ids(ds):
+def _attach_portfolio_ids(ds: _DataFrame) -> _DataFrame:
     agg_pids = ds.group_by('url').agg(
         _col('portfolio_id').alias('portfolio_ids')
     )
     return ds.join(agg_pids, on='url', how='left')
 
 
-async def _run_live_checks(ds):
+async def _run_live_checks(ds: _DataFrame) -> list[str | None]:
     check_site_coros = [_new_site_type(s) for s in ds['site']]
     check_reg_no_coros = [
         _check_reg_no(site, reg)
@@ -321,7 +325,9 @@ async def _run_live_checks(ds):
     return new_site_types
 
 
-def _apply_site_type_updates(ds, new_site_types):
+def _apply_site_type_updates(
+    ds: _DataFrame, new_site_types: list[str | None]
+) -> _DataFrame:
     """Dynamically update rows where a fresh site_type was discovered."""
     if not any(st is not None for st in new_site_types):
         return ds
@@ -336,7 +342,7 @@ def _apply_site_type_updates(ds, new_site_types):
     return ds
 
 
-def _warn_about_missing_sites(ds):
+def _warn_about_missing_sites(ds: _DataFrame) -> None:
     no_site = ds.filter(_col('site').is_null())
     if not no_site.is_empty():
         _logger.warning(

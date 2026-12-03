@@ -16,11 +16,11 @@ from iranetf.sites._lib import (
 
 # Uses api/v2/ path instead of api/v1/
 class MabnaDP2(BaseSite):
-    def __init__(self, url: str, portfolio_id='1'):
+    def __init__(self, url: str, portfolio_id: str = '1') -> None:
         assert portfolio_id
         super().__init__(url, portfolio_id=portfolio_id)
 
-    async def _home_info(self):
+    async def _home_info(self) -> dict:
         d = {}
         html = await self._home()
         m = search(
@@ -39,7 +39,7 @@ class MabnaDP2(BaseSite):
 
     reg_no = reg_no_from_home_info
 
-    async def _json(self, path, **kwa) -> Any:
+    async def _json(self, path: str, **kwa: Any) -> Any:
         params: dict | None = kwa.get('params')
         if params is None:
             kwa['params'] = {'portfolio_id': self.portfolio_id}

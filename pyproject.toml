@@ -22,7 +22,7 @@ dependencies = [
     "polars>=1.41.2",
 ]
 [dependency-groups]
-dev = ["applog>=0.1.1", "pytest-aiohutils>=0.23.2", 'rich']
+dev = ["applog>=0.1.1", "pytest-aiohutils>=0.24.0", 'rich']
 
 [project.readme]
 file = "README.md"

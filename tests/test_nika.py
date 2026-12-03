@@ -8,17 +8,18 @@ _site = Nika.from_l18('آرام')
 
 
 @pytest.fixture
-def aram():  # avoids home_info cache issues by creating new site objects
+def aram() -> Nika:
+    # avoids home_info cache issues by creating new site objects
     return Nika(_site.url, _site.portfolio_id)
 
 
 @file('aram_live_navps.json')
-async def test_live_navps(aram):
+async def test_live_navps(aram: Nika) -> None:
     await validate_live_navps(aram)
 
 
 @file('aram-nav.json')
-async def test_navps_history(aram):
+async def test_navps_history(aram: Nika) -> None:
     await assert_navps_history(aram)
 
 
@@ -26,7 +27,7 @@ async def test_navps_history(aram):
     (_site.url, 'aram.html'),
     ('instrument-type-percentage', 'instrument-type-percentage.json'),
 )
-async def test_asset_allocation(aram):
+async def test_asset_allocation(aram: Nika) -> None:
     aa = await aram.asset_allocation()
     pct_sum = sum(v for v in aa.values())
     assert pct_sum >= 95
@@ -36,5 +37,5 @@ async def test_asset_allocation(aram):
 
 
 @file('aram.html')
-async def test_portfolios(aram):
+async def test_portfolios(aram: Nika) -> None:
     assert await aram.portfolios() == {'11': 'صندوق سرمایه\u200cگذاری آرام'}

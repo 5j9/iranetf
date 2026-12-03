@@ -17,7 +17,7 @@ async def api(path: str) -> dict:
 class Rahavard365:
     __slots__ = ('asset_id',)
 
-    def __init__(self, asset_id: int | str):
+    def __init__(self, asset_id: int | str) -> None:
         self.asset_id = asset_id
 
     async def specification(self) -> dict:
@@ -38,7 +38,7 @@ class Rahavard365:
         return j
 
 
-async def etfs(short_name=False) -> pl.LazyFrame:
+async def etfs(short_name: bool = False) -> pl.LazyFrame:
     data = await api('market-data/etf-funds')
     if short_name:
         for item in data:

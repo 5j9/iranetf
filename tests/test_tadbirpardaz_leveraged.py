@@ -21,47 +21,47 @@ ahrom: LeveragedTadbirPardaz = BaseSite.from_l18('اهرم')  # type: ignore
 
 
 @file('ahrom_live.json')
-async def test_live_navps_leveraged():
+async def test_live_navps_leveraged() -> None:
     await validate_live_navps(ahrom)
 
 
 @file('ahrom_navps_history.json')
-async def test_navps_history_leveraged():
+async def test_navps_history_leveraged() -> None:
     # leveraged ETFs do not have statistical history for preferred shares
     await assert_navps_history(ahrom, has_statistical=False)
 
 
 @file('tavan_live.json')
-async def test_float_base_units_value():
+async def test_float_base_units_value() -> None:
     nav = await tavan.live_navps()
     assert isinstance(nav['BaseUnitsCancelNAV'], float)
 
 
 @file('leveraged_tadbir_version.html')
-async def test_leveraged_version():
+async def test_leveraged_version() -> None:
     assert (await ahrom.version()) == EXPECTED_TP_VER
 
 
 @file('ahrom_aa.json')
-async def test_asset_allocation():
+async def test_asset_allocation() -> None:
     aa = await ahrom.asset_allocation()
     assert aa.keys() <= ahrom._aa_keys
     assert isclose(sum(aa.values()), 100.0)
 
 
 @file('ahrom_aa.json')
-async def test_cash():
+async def test_cash() -> None:
     cash = await ahrom.cash()
     assert 0.0 <= cash <= 0.6
 
 
 @files('ahrom_live.json', 'ahrom_aa.json')
-async def test_leverage():
+async def test_leverage() -> None:
     await assert_leveraged_leverage(ahrom)
 
 
 @file('duplicate_navps_hist.json')
-async def test_pishran_navps_hist():
+async def test_pishran_navps_hist() -> None:
     site = BaseSite.from_l18('پیشران')
     lf = await site.navps_history()
     df = lf.collect()
@@ -76,7 +76,7 @@ async def test_pishran_navps_hist():
     'shetab_nav_history_2.html',
     'shetab_nav_history_3.html',
 )
-async def test_nav_history():
+async def test_nav_history() -> None:
     site: LeveragedTadbirPardaz = BaseSite.from_l18('شتاب')  # type: ignore
     lf = await site.nav_history(from_=date(2025, 7, 8), to=date(2025, 8, 26))
     df = lf.collect()

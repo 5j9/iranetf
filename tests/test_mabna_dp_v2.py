@@ -1,4 +1,5 @@
 from math import isclose
+from typing import cast
 
 import polars as pl
 from pytest_aiohutils import file, file_map, files
@@ -15,37 +16,37 @@ site = MabnaDP2('https://kianfunds10.ir/')
 
 
 @file('lmdp_home.html')
-async def test_from_url():
+async def test_from_url() -> None:
     s = await BaseSite.from_url(site.url)
     assert s == site
     assert await site.reg_no() == '12433'
 
 
 @file('lmdp_live.json')
-async def test_live_navps():
+async def test_live_navps() -> None:
     await validate_live_navps(site)
 
 
 @file('lmdp_navps_history.json')
-async def test_navps_history():
+async def test_navps_history() -> None:
     await assert_navps_history(site)
 
 
 @file('lmdp_aa.json')
-async def test_asset_allocation():
+async def test_asset_allocation() -> None:
     aa = await site.asset_allocation()
     assert aa.keys() <= site._aa_keys, aa.keys() - site._aa_keys
     assert isclose(sum(aa.values()), 100, abs_tol=0.0000000001)
 
 
 @file('lmdp_aa.json')
-async def test_cash():
+async def test_cash() -> None:
     cash = await site.cash()
     assert 0.0 <= cash <= 0.6
 
 
 @file('home.html')
-async def test_home_data():
+async def test_home_data() -> None:
     d = await site.home_data()
     assert d['__REACT_QUERY_STATE__'].keys() == {'mutations', 'queries'}
     assert d['__REACT_REDUX_STATE__'].keys() == {
@@ -61,7 +62,7 @@ async def test_home_data():
 
 
 @files('home.html', 'lmdp_aa.json')
-async def test_leverage():
+async def test_leverage() -> None:
     await assert_leveraged_leverage(site)
 
 
@@ -72,13 +73,13 @@ hamvazn = MabnaDP2.from_l18('هم وزن')
     ('assets-classification', 'hamvazn_leverage.json'),
     (hamvazn.url, 'hamvazn.html'),
 )
-async def test_non_leveraged_leverage():
+async def test_non_leveraged_leverage() -> None:
     lev = await hamvazn.leverage()
     assert 0.5 < lev <= 1.0
 
 
 @file('md2_assets_history.json')
-async def test_assets_history():
+async def test_assets_history() -> None:
     site = MabnaDP2('https://gitidamavandfund.ir/')
 
     # Materialize the lazy data block to introspect structural schema types
@@ -95,8 +96,8 @@ async def test_assets_history():
 
 
 @file('test_alt_home_data_format_mabnadp2.html')
-async def test_alt_home_data_format():
-    site = await MabnaDP2.from_url('https://kianfunds6.ir/')
+async def test_alt_home_data_format() -> None:
+    site = cast(MabnaDP2, await MabnaDP2.from_url('https://kianfunds6.ir/'))
     data = await site.home_data()
     assert data.keys() == {
         '__REACT_QUERY_STATE__',
@@ -109,7 +110,7 @@ kianfunds9 = MabnaDP2.from_l18('یوتیلیتی')
 
 
 @file('test_portfolios.json')
-async def test_portfolios():
+async def test_portfolios() -> None:
     portfolios = await kianfunds9.portfolios()
     for pid, pname in portfolios.items():
         if pid == '11':
@@ -123,6 +124,6 @@ async def test_portfolios():
     ('assets-classification', 'multinav_assets-classification.json'),
     (kianfunds9.url, 'kianfunds9.html'),
 )
-async def test_multinav_leverage():
+async def test_multinav_leverage() -> None:
     lvg = await kianfunds9.leverage()
     assert 0.5 <= lvg <= 100

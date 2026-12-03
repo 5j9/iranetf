@@ -1,12 +1,12 @@
 __version__ = '14.0.8.dev1'
 
 from logging import getLogger as _get_logger
+from typing import Unpack as _Unpack
 
 from aiohttp import (
     ClientResponse as _ClientResponse,
 )
-from aiohttp.typedefs import Query as _Query
-from aiohutils.session import SessionManager
+from aiohutils.session import RequestOptions as _RequestOptions, SessionManager
 
 session_manager = SessionManager()
 logger = _get_logger(__name__)
@@ -21,9 +21,6 @@ class RegNoError(KeyError):
 
 async def _get(
     url: str,
-    params: _Query,
-    cookies: dict | None = None,
+    **kwargs: _Unpack[_RequestOptions],
 ) -> _ClientResponse:
-    return await session_manager.request(
-        'get', url, ssl=ssl, cookies=cookies, params=params
-    )
+    return await session_manager.request(method='get', url=url, **kwargs)

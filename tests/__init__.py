@@ -4,7 +4,7 @@ from pytest_aiohutils import validate_dict
 from iranetf.sites import BaseSite, LiveNAVPS
 
 
-def assert_date_column(df: pl.DataFrame):
+def assert_date_column(df: pl.DataFrame) -> None:
     """
     Validates that the given date column contains proper date/datetime types
     and doesn't contain time-of-day offsets.
@@ -16,7 +16,9 @@ def assert_date_column(df: pl.DataFrame):
     assert dtype == pl.Date, f'Unexpected date column dtype: {dtype}'
 
 
-async def assert_navps_history(site: BaseSite, has_statistical=True):
+async def assert_navps_history(
+    site: BaseSite, has_statistical: bool = True
+) -> None:
     # Materialize the LazyFrame to run verification checks
     lf = await site.navps_history()
     df = lf.collect()
@@ -39,23 +41,23 @@ async def assert_navps_history(site: BaseSite, has_statistical=True):
         assert df.schema['statistical'] in numeric_types
 
 
-async def validate_live_navps(site: BaseSite):
+async def validate_live_navps(site: BaseSite) -> None:
     d = await site.live_navps()
     validate_dict(d, LiveNAVPS)
     assert d['creation'] > d['redemption']
 
 
-def test_from_l18():
+def test_from_l18() -> None:
     assert BaseSite.from_l18('استیل').url == 'https://mofidsectorfund.com/'
 
 
-async def assert_leveraged_leverage(site: BaseSite):
+async def assert_leveraged_leverage(site: BaseSite) -> None:
     lev = await site.leverage()
     assert isinstance(lev, float)
     assert lev > 1.0
 
 
-def assert_dividend_history(df_or_lf: pl.DataFrame | pl.LazyFrame):
+def assert_dividend_history(df_or_lf: pl.DataFrame | pl.LazyFrame) -> None:
     # Handle lazy evaluation input safely
     df = df_or_lf.collect() if isinstance(df_or_lf, pl.LazyFrame) else df_or_lf
 
