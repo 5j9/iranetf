@@ -1,4 +1,4 @@
-__version__ = '14.0.8.dev1'
+__version__ = '14.0.8'
 
 from logging import getLogger as _get_logger
 from typing import Unpack as _Unpack
