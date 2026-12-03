@@ -33,7 +33,7 @@
 ابتکار,پرتو ابتکار هدف,Stock,65473703162196532,12357,https://ebtekarhadaf.ir/,,RayanHamafza2,,2
 اتوآگاه,بخشی صنایع آگاه2,Sector,6328167131743522,12093,https://agahsectorfund.ir/,2,RayanHamafza2,,
 اتوداریوش,بخشی اتو داریوش,Sector,71779402170497603,12147,https://sector.dariush.fund/,2,RayanHamafza2,,
-اتوکار,بخشی صنایع کارآمد,Sector,21731820344041381,12570,https://karamadsectorfund.ir/,2,TadbirPardazMultiNAV,,
+اتوکار,بخشی صنایع کارآمد,Sector,21731820344041381,12570,https://karamadsectorfund.ir/,2,TadbirPardazMultiNAV,,2
 ارزش,ارزش آفرین بیدار,Stock,43443105991896600,11712,https://arzesh.ebb.ir/,,RayanHamafza2,,2
 ارزش مسکن,املاک و مستغلات مدیریت ارزش مسکن,REIT,71945594172117613,12027,https://reit1.cvpf.ir/,,TadbirPardaz,12,1
 ارمغان,ارمغان ایرانیان,Fixed,31366347648583654,10920,https://armaghanfund.ir/,,RayanHamafza2,1,2
@@ -149,12 +149,12 @@
 رواج,سهامی اکسیژن,Stock,50094941173290382,12035,https://ravajfund.ir/,,RayanHamafza2,,2
 روال,در اوراق بهادار با درآمد ثابت اکسیژن,Fixed,44558786393585356,12171,https://ravalfund.ir/,,RayanHamafza2,,2
 رونق,رونق کسرا,Stock,24744049494761785,12367,https://ronagh.kasra-am.ir/,,MabnaDP2,,0
-رویش همراه,رویش همراه سرمایه,Stock,20119181940051841,12436,https://rooyeshetf.ir/,,MabnaDP2,,0
+رویش همراه,رویش همراه سرمایه,Stock,20119181940051841,12436,https://rooyeshetf.ir/,,MabnaDP2,,1
 رویین,بخشی فلزات رویین,Sector,53059909885484371,12179,https://surenasectorfund.ir/,2,TadbirPardazMultiNAV,,
 ریتون,طلای جام زرین پاد,Commodity,14035144070182412,12462,https://goldpod.ir/,,RayanHamafza2,,2
 زر,پشتوانه سکه طلای زرافشان امید ایرانیان,Commodity,33254899395816171,11530,https://omidgoldfund.ir/,,RayanHamafza2,,2
 زرفام,زرفام آشنا,Commodity,33144542989832366,11967,https://goldfund.ir/,1,RayanHamafza2,,
-زروان,صندوق س.پشتوانه طلای ویستا,Commodity,28255729477187163,12359,https://goldvista.ir/,,TadbirPardaz,,1
+زروان,صندوق س.پشتوانه طلای ویستا,Commodity,28255729477187163,12359,https://goldvista.ir/,,TadbirPardaz,,2
 زرگر,در اوراق بهادار مبتنی بر طلای زرگر کارآمد,Commodity,16817885126368964,12458,https://kalakaramad.com/,1,RayanHamafza2,,0
 زریران,مبتنی بر کالای داریوش,Commodity,7171962866271439,12537,https://gold.dariush.fund/,1,RayanHamafza2,,2
 زرین,زرین کوروش,Stock,50139638026536387,11774,https://zarinfunds.com/,,RayanHamafza2,,2
@@ -173,6 +173,7 @@
 سمنتوداریوش,بخشی داریوش5,Sector,68705173735383474,12147,https://sector.dariush.fund/,5,RayanHamafza2,,
 سها,مشترک مبین سرمایه,Stock,39710474979238367,11384,https://fund.mobinsb.ir/,,TadbirPardaz,,1
 سهامدار,بازده سهام,Stock,71266020070603888,12404,https://baazdehsaham.ir/,,MabnaDP2,,0
+سودبان,با تقسیم سود آبان,Stock,21879371499340215,12604,https://dpsfund.ir/,,TadbirPardaz,,1
 سورنافود,بخشی صنایع سورنا2,Sector,40126421241992147,12179,https://surenasectorfund.ir/,3,TadbirPardazMultiNAV,,
 سپر,سپر سرمایه بیدار,Fixed,17226661368470120,11722,https://separ.ebb.ir/,,RayanHamafza2,,2
 سپنتارود,در اوراق بهادار با درآمد ثابت ماه آفرید سپینود,Fixed,31379272181300633,12337,https://mahafarid.sepinudcapital.ir/,,TadbirPardaz,,1
@@ -218,7 +219,7 @@
 فلزفارابی,بخشی فلز فارابی,Sector,43664630566988630,12183,https://felez.irfarabi.ir/,2,TadbirPardazMultiNAV,,2
 فیروزا,ارمغان فیروزه آسیا,Fixed,10795723506538053,11518,https://firouzehfixetf.ir/,,TadbirPardaz,,1
 فیروزه,شاخص سی شرکت بزرگ فیروزه,Index,66036975502302203,11308,https://iranetf.ir/,,TadbirPardaz,,1
-قلک گلد,صندوق س. کالای قلک,Commodity,20611778787745873,12560,https://ghcfund.ir/,2,TadbirPardazMultiNAV,,0
+قلک گلد,صندوق س. کالای قلک,Commodity,20611778787745873,12560,https://ghcfund.ir/,2,TadbirPardazMultiNAV,,2
 قیراط,پشتوانه طلای دماوند,Commodity,6237807001018762,12378,https://damavandgoldfund.ir/,2,TadbirPardazMultiNAV,,2
 لبخند,لبخند فارابی,Fixed,31569200988534548,12002,https://labkhand.irfarabi.ir/,,TadbirPardaz,,1
 لذیذ,قابل معامله بخشی صنایع سینا,Sector,7376158544119907,12459,https://sinasectorfund.ir/,,RayanHamafza2,,2
@@ -259,6 +260,7 @@
 نقرین,صندوق س.کالای نوویرا1,Commodity,12590355983583239,11772,https://novirakala.fund/,2,RayanHamafza2,,
 نمک,بخشی گستره فیروزه3,Sector,59345957997866018,12286,https://gostareh.fundz.ir/,4,TadbirPardazMultiNAV,,
 نهال,طلای سرخ نو ویرا,Commodity,12913156843322499,11772,https://novirakala.fund/,1,RayanHamafza2,,
+نورا,نور سرمایه نگر راستین,Stock,25870247543929845,12567,https://noorfund.ir/,,TadbirPardaz,,1
 نوید,فاروس نوید,Fixed,30150802188959856,12577,https://pharosfund.navidfg.com/,,RayanHamafza2,,2
 نگین فارس,زردیس خلیج فارس,Commodity,53514992320442853,12333,https://gold.pgibc.ir/,2,TadbirPardazMultiNAV,,2
 نیروانا,بخشی ثروت پویا2,Sector,54362614710319812,12169,https://pssfund.ir/,3,TadbirPardazMultiNAV,,
