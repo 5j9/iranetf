@@ -80,7 +80,7 @@
 بهین رو,بخشی بهین خودرو,Sector,42799209630949274,12168,https://vistasectorfund.ir/,1,RayanHamafza2,,
 بیدار,سهامی اهرمی بیدار,Leveraged,44604318643489231,12290,https://ahrom.ebidar.ir/,,LeveragedTadbirPardaz,,1
 تابش,طلای تابان تمدن,Commodity,9089296888187061,10864,https://tabantamadon.ir/,1,RayanHamafza2,,
-تاج,صندوق س. کالای اعتبار (تاج),Commodity,59477797914603737,12613,https://etebargold.ir/,,TadbirPardazMultiNAV,,2
+تاج,صندوق س. کالای اعتبار (تاج),Commodity,59477797914603737,12613,https://etebargold.ir/,2,TadbirPardazMultiNAV,,2
 تاراز,آوای تاراز زاگرس,Stock,24651394045981418,11922,https://tarazfund.ir/,,RayanHamafza2,,2
 تخت گاز,بخشی صنایع معیار,Sector,30507739597192201,12232,https://meyarsectorfund.ir/,2,TadbirPardazMultiNAV,,2
 تداوم,تداوم اطمینان تمدن,Fixed,39453972158399542,11367,https://tadavomtamadon.ir/,,TadbirPardaz,,1
@@ -160,7 +160,9 @@
 زرگر,در اوراق بهادار مبتنی بر طلای زرگر کارآمد,Commodity,16817885126368964,12458,https://kalakaramad.com/,1,RayanHamafza2,,0
 زریران,مبتنی بر کالای داریوش,Commodity,7171962866271439,12537,https://gold.dariush.fund/,1,RayanHamafza2,,2
 زرین,زرین کوروش,Stock,50139638026536387,11774,https://zarinfunds.com/,,RayanHamafza2,,2
-زمرد,پشتوانه طلای زمرد بیدار,Commodity,64795751499397128,12390,https://zomorod.ebidar.ir/,,RayanHamafza2,,2
+زمرد,پشتوانه طلای زمرد بیدار,Commodity,64795751499397128,12390,https://zomorod.ebidar.ir/,1,RayanHamafza2,,
+ماه,صندوق س. كالاي زمرد بيدار1 (ماه),Commodity,36864931259421801,12390,https://zomorod.ebidar.ir/,2,RayanHamafza2,,
+انرژیک,ص.س.مبتني بركالا زمرد بيدار (انرژيك),Commodity,25187135698923656,12390,https://zomorod.ebidar.ir/,3,RayanHamafza2,,2
 زمرد کوروش,زمرد کوروش,Fixed,57191287546444240,12334,https://zomorodkourosh.com/,,RayanHamafza2,,2
 زیتون,زیتون نماد پایا,Mixed,28551661889797217,11888,https://zeytoon.fund/,,RayanHamafza2,,2
 ساحل,مختص اوراق دولتی خلیج فارس,Fixed,62708526880913292,11990,https://sahel.pgibc.ir/,,RayanHamafza2,,2
@@ -331,7 +333,7 @@
 گارانتی,تضمین اصل سرمایه گیتی دماوند,Guarantee,971068957336171,12135,https://gitidamavandfund.ir/,,MabnaDP2,,0
 گلدا,در اوراق بهادار مبتنی بر طلای پاداش,Commodity,48968268685622891,12465,https://golda.ir/,1,RayanHamafza2,,
 گلدیس,پتشوانه طلای گلدیس نوین,Commodity,68376789401977331,10771,https://goldisfund.ir/,,RayanHamafza2,,2
-گنج,کیمیا زرین کاردان,Commodity,58514988269776425,10615,https://iran-kfunds5.ir/,,TadbirPardazMultiNAV,,2
+گنج,کیمیا زرین کاردان,Commodity,58514988269776425,10615,https://iran-kfunds5.ir/,2,TadbirPardazMultiNAV,,2
 گنجین,گنجینه یکم آوید,Fixed,57728534324022361,11499,https://ganjinehavid.ir/,,TadbirPardaz,,1
 گنجینه,گنجینه داریوش,Fixed,47101579271117172,11673,https://ganjineh.dariush.fund/,,RayanHamafza2,,2
 گوهر,در اوراق بهادار مبتنی بر سکه طلای کیان,Commodity,12390706505809150,11556,https://kianfunds3.ir/,,MabnaDP2,,0
