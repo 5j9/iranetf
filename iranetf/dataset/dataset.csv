@@ -56,6 +56,8 @@
 انار,انار نماد ارزش,Stock,30215634246748564,11900,https://anar.fund/,,RayanHamafza2,,2
 اندوخته,صندوق س.اندوخته ممتازاول,Fixed,31805105784643255,12608,https://www.andoukhteh1.ir/,,RayanHamafza2,,0
 اندوخته داریوش,اندوخته داریوش,Fixed,11540236653207133,12346,https://andokhte.dariush.fund/,,RayanHamafza2,1,2
+انرژینو,ص.س.مبتنی برکالای نو ویرا,Commodity,24721740603180411,11772,https://novirakala.fund/,4,RayanHamafza2,,
+انرژیک,ص.س.مبتنی برکالا زمرد بیدار (انرژیک),Commodity,25187135698923656,12390,https://zomorod.ebidar.ir/,3,RayanHamafza2,,2
 اهرم,سهامی اهرمی کاریزما,Leveraged,17914401175772326,11912,https://ahrom.charismafunds.ir/,,LeveragedTadbirPardaz,,1
 اوج,اوج دماوند,Stock,62575434414985179,11886,https://oujdamavandfund.ir/,,RayanHamafza2,,2
 اوصتا,اندیشه ورزان صبا تامین,Fixed,57761388729898548,11588,https://sast.sabaamc.ir/,,RayanHamafza2,,2
@@ -161,8 +163,6 @@
 زریران,مبتنی بر کالای داریوش,Commodity,7171962866271439,12537,https://gold.dariush.fund/,1,RayanHamafza2,,2
 زرین,زرین کوروش,Stock,50139638026536387,11774,https://zarinfunds.com/,,RayanHamafza2,,2
 زمرد,پشتوانه طلای زمرد بیدار,Commodity,64795751499397128,12390,https://zomorod.ebidar.ir/,1,RayanHamafza2,,
-ماه,صندوق س. كالاي زمرد بيدار1 (ماه),Commodity,36864931259421801,12390,https://zomorod.ebidar.ir/,2,RayanHamafza2,,
-انرژیک,ص.س.مبتني بركالا زمرد بيدار (انرژيك),Commodity,25187135698923656,12390,https://zomorod.ebidar.ir/,3,RayanHamafza2,,2
 زمرد کوروش,زمرد کوروش,Fixed,57191287546444240,12334,https://zomorodkourosh.com/,,RayanHamafza2,,2
 زیتون,زیتون نماد پایا,Mixed,28551661889797217,11888,https://zeytoon.fund/,,RayanHamafza2,,2
 ساحل,مختص اوراق دولتی خلیج فارس,Fixed,62708526880913292,11990,https://sahel.pgibc.ir/,,RayanHamafza2,,2
@@ -231,11 +231,13 @@
 مالک آتیه,املاک و مستغلات مالک آتیه مسکن,REIT,37118058361762279,12251,https://maskanamfund.ir/,,TadbirPardaz,1,1
 مانا,مشترک مانا الگوریتم,Stock,32941062994509455,10896,https://www.mana.fund/,,RayanHamafza2,,2
 مانی,ثابت مانی,Fixed,61265100181977543,11859,https://manifunds.ir/,,TadbirPardaz,,1
+ماه,صندوق س. کالای زمرد بیدار1 (ماه),Commodity,36864931259421801,12390,https://zomorod.ebidar.ir/,2,RayanHamafza2,,
 ماهور,در اوراق بهادار با درآمد ثابت ماهور,Fixed,10458396610199724,12208,https://mahoormeyar.ir/,,TadbirPardaz,,1
 ماکان,در اوراق بهادار با درآمد ثابت ثروت ماکان,Fixed,62869646049188469,12412,https://makanfund.ir/,,RayanHamafza2,,2
 متال,بخشی صنایع دایا,Sector,70515583859928047,12181,https://daya.charismafunds.ir/,2,TadbirPardazMultiNAV,,
 مثقال,در اوراق بهادار مبتنی بر طلای زرین آگاه,Commodity,32469128621155736,11899,https://zarinagahfund.ir/,2,TadbirPardazMultiNAV,,
 مختلط,مختلط کاریزما,Mixed,31278515339080281,11842,https://charismabalancedfund.ir/,,RayanHamafza2,,2
+مدال,صندوق س. کالای نوویرا2,Commodity,14481142092773857,11772,https://novirakala.fund/,3,RayanHamafza2,,
 مدیر,مدیریت ثروت صندوق بازنشستگی کشوری,Stock,65576885779918210,11736,https://modirfund.ir/,,TadbirPardaz,,1
 مروارید,مروارید بها بازار,Stock,31248540252187559,11929,https://morvaridfund.ir/,,RayanHamafza2,,2
 مزه,صندوق س صنایع دایا3,Sector,20789606562681728,12181,https://daya.charismafunds.ir/,4,TadbirPardazMultiNAV,,
