@@ -33,6 +33,8 @@ class BaseSite(Protocol):
     last_response: ClientResponse
 
     _aa_keys: ClassVar[set[str]]
+    _l18_to_site_map: dict[str, Self]
+    _home_info_cache: dict[str, Any]
 
     def __init__(self, url: str, portfolio_id: str = '') -> None:
         assert url[-1] == '/', f'the url must end with `/` {url=}'
@@ -41,18 +43,6 @@ class BaseSite(Protocol):
 
     async def _api(self, api_name: str | None = None) -> str:
         return self.url
-
-    def __repr__(self) -> str:
-        return f"{type(self).__name__}('{self.url}')"
-
-    def __eq__(self, value: object) -> bool:
-        if isinstance(value, BaseSite):
-            return (
-                value.url == self.url
-                and value.portfolio_id == self.portfolio_id
-                and type(self) is type(value)
-            )
-        return NotImplemented
 
     async def _json(
         self,
@@ -76,8 +66,6 @@ class BaseSite(Protocol):
     async def navps_history(self) -> pl.LazyFrame: ...
 
     async def cash(self) -> float: ...
-
-    _l18_to_site_map: dict[str, Self]
 
     @classmethod
     def from_l18(cls, l18: str) -> Self:
@@ -146,8 +134,6 @@ class BaseSite(Protocol):
 
     async def _home_info(self) -> dict[str, Any]: ...
 
-    _home_info_cache: dict[str, Any]
-
     async def home_info(self) -> dict[str, Any]:
         try:
             return self._home_info_cache
@@ -159,6 +145,18 @@ class BaseSite(Protocol):
 
     async def portfolios(self) -> dict[str, str]:
         """Return a dict mapping portfolio id to portfolio name."""
+
+    def __eq__(self, value: object) -> bool:
+        if isinstance(value, BaseSite):
+            return (
+                value.url == self.url
+                and value.portfolio_id == self.portfolio_id
+                and type(self) is type(value)
+            )
+        return NotImplemented
+
+    def __repr__(self) -> str:
+        return f"{type(self).__name__}('{self.url}')"
 
 
 async def reg_no_from_home_info(self: BaseSite) -> str:

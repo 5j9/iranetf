@@ -63,9 +63,6 @@ class TPLiveNAVPS(LiveNAVPS, total=False):
 class BaseTadbirPardaz(BaseSite):
     reg_no = reg_no_from_home_info
 
-    async def version(self) -> str:
-        return (await self.home_info())['version']
-
     _aa_keys = {
         'اختیار معامله',
         'اوراق گواهی سپرده',
@@ -83,6 +80,9 @@ class BaseTadbirPardaz(BaseSite):
         'نقد و بانک (جاری)',
         'نقد و بانک (سپرده)',
     }
+
+    async def version(self) -> str:
+        return (await self.home_info())['version']
 
     async def asset_allocation(self) -> dict:
         j: dict = await self._json('Chart/AssetCompositions')

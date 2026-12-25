@@ -250,18 +250,14 @@ async def _check_portfolio_counts(
     _logger.error(f'{url}: Portfolio ID mismatch! {dataset_ids=} {site_ids=}')
 
 
-async def check_dataset(live: bool = False) -> None:
-    ds = scan_dataset().drop('inst').collect()
-    _assert_static_invariants(ds)
-
-    if not live:
-        return
-
-    ds = _attach_portfolio_ids(ds)
-
-    new_site_types = await _run_live_checks(ds)
-    ds = _apply_site_type_updates(ds, new_site_types)
-    _warn_about_missing_sites(ds)
+def _assert_reg_no_to_single_url(ds: _DataFrame) -> None:
+    """Assert that each reg_no maps to only one URL."""
+    grouped_check = (
+        ds.group_by('reg_no')
+        .agg(_col('url').n_unique().alias('cnt'))
+        .filter(_col('cnt') > 1)
+    )
+    assert grouped_check.is_empty(), grouped_check
 
 
 def _assert_static_invariants(ds: _DataFrame) -> None:
@@ -276,16 +272,6 @@ def _assert_static_invariants(ds: _DataFrame) -> None:
     assert (ds['reg_no'].is_not_null()).all()
 
     _assert_reg_no_to_single_url(ds)
-
-
-def _assert_reg_no_to_single_url(ds: _DataFrame) -> None:
-    """Assert that each reg_no maps to only one URL."""
-    grouped_check = (
-        ds.group_by('reg_no')
-        .agg(_col('url').n_unique().alias('cnt'))
-        .filter(_col('cnt') > 1)
-    )
-    assert grouped_check.is_empty(), grouped_check
 
 
 def _attach_portfolio_ids(ds: _DataFrame) -> _DataFrame:
@@ -349,3 +335,17 @@ def _warn_about_missing_sites(ds: _DataFrame) -> None:
             f'some dataset entries have no associated site:\n'
             f'{no_site["l18"].to_list()}'
         )
+
+
+async def check_dataset(live: bool = False) -> None:
+    ds = scan_dataset().drop('inst').collect()
+    _assert_static_invariants(ds)
+
+    if not live:
+        return
+
+    ds = _attach_portfolio_ids(ds)
+
+    new_site_types = await _run_live_checks(ds)
+    ds = _apply_site_type_updates(ds, new_site_types)
+    _warn_about_missing_sites(ds)

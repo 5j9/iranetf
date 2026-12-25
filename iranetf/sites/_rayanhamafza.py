@@ -45,10 +45,6 @@ class FundData(TypedDict):
 
 
 class BaseRayanHamafza(BaseSite):
-    def __init__(self, url: str, portfolio_id: str = '1') -> None:
-        assert portfolio_id
-        super().__init__(url, portfolio_id)
-
     _api_path: str
     _navps_history_path: str
     _nav_history_path: str
@@ -56,6 +52,12 @@ class BaseRayanHamafza(BaseSite):
     _asset_allocation_path: str
     _dividend_history_path: str
     _dividend_history_data_key: str | None
+
+    reg_no = reg_no_from_home_info
+
+    def __init__(self, url: str, portfolio_id: str = '1') -> None:
+        assert portfolio_id
+        super().__init__(url, portfolio_id)
 
     async def _json(self, path: str, **kwa: Any) -> Any:
         return await super()._json(f'{self._api_path}{path}', **kwa)
@@ -139,8 +141,6 @@ class BaseRayanHamafza(BaseSite):
             + aa['CashTodayPercent']
             + aa['BondTodayPercent']
         )
-
-    reg_no = reg_no_from_home_info
 
 
 class RayanHamafza(BaseRayanHamafza):
@@ -226,10 +226,6 @@ class FundItem(TypedDict):
 class RayanHamafza2(BaseRayanHamafza):
     __slots__ = ()
 
-    async def _home_info(self) -> dict[str, Any]:
-        html = await self._home()
-        return {'title': html.partition('<title>')[2].partition('</title>')[0]}
-
     _api_path = 'api/v1/'
     _navps_history_path = 'public/navPerShare/'
     _nav_history_path = 'public/dailyNav/'
@@ -238,6 +234,10 @@ class RayanHamafza2(BaseRayanHamafza):
     _asset_allocation_path = 'public/mixAsset/'
     _dividend_history_path = 'public/fundProfits/'
     _dividend_history_data_key = None
+
+    async def _home_info(self) -> dict[str, Any]:
+        html = await self._home()
+        return {'title': html.partition('<title>')[2].partition('</title>')[0]}
 
     async def live_navps(self) -> LiveNAVPS:
         d: FundLiveInfo = await self._json(

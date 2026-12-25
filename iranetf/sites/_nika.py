@@ -84,6 +84,20 @@ class Nika(BaseSite):
     _oak_api: str
     _hive_api: str
 
+    reg_no = reg_no_from_home_info
+
+    _aa_keys = {
+        'ACCOUNT_RECEIVABLE',
+        'BOND',
+        'CASH_AND_BANK',
+        'DEPOSIT_BROKER',
+        'FUND',
+        'GOLD_AND_BAR',
+        'OPTION',
+        'OTHER_ASSET',
+        'STOCK_AND_RIGHT_ADVANCE',
+    }
+
     def __init__(self, url: str, portfolio_id: str = '') -> None:
         super().__init__(url, portfolio_id)
 
@@ -110,8 +124,6 @@ class Nika(BaseSite):
         if seo_reg_no is not None:
             d['seo_reg_no'] = seo_reg_no
         return d
-
-    reg_no = reg_no_from_home_info
 
     async def live_navps(self) -> LiveNAVPS:
         pid = self.portfolio_id
@@ -179,6 +191,16 @@ class Nika(BaseSite):
             )
         )
 
+    async def _available_funds(self) -> Any:
+        hi = await self.home_info()
+        default_fund = find_value(hi, 'defaultFund')
+        assert default_fund is not None
+        available_funds = find_value(hi, 'availableFunds')
+        assert available_funds is not None
+        available_funds = available_funds.copy()
+        available_funds[0] = default_fund
+        return available_funds
+
     @property
     async def _pam_code(self) -> str:
         try:
@@ -216,18 +238,6 @@ class Nika(BaseSite):
             api_name='oak',
         )
 
-    _aa_keys = {
-        'ACCOUNT_RECEIVABLE',
-        'BOND',
-        'CASH_AND_BANK',
-        'DEPOSIT_BROKER',
-        'FUND',
-        'GOLD_AND_BAR',
-        'OPTION',
-        'OTHER_ASSET',
-        'STOCK_AND_RIGHT_ADVANCE',
-    }
-
     async def asset_allocation(self) -> dict[str, Any]:
         j = await self._json(
             'portfolio-composition/instrument-type-percentage',
@@ -253,16 +263,6 @@ class Nika(BaseSite):
             )
             / 100.0
         )
-
-    async def _available_funds(self) -> Any:
-        hi = await self.home_info()
-        default_fund = find_value(hi, 'defaultFund')
-        assert default_fund is not None
-        available_funds = find_value(hi, 'availableFunds')
-        assert available_funds is not None
-        available_funds = available_funds.copy()
-        available_funds[0] = default_fund
-        return available_funds
 
     async def portfolios(self) -> dict[str, str]:
         default_fund = await self._available_funds()

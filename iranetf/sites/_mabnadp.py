@@ -16,6 +16,23 @@ from iranetf.sites._lib import (
 
 # Uses api/v2/ path instead of api/v1/
 class MabnaDP2(BaseSite):
+    reg_no = reg_no_from_home_info
+    _aa_keys = {
+        'اوراق',
+        'پنج سهم با بیشترین وزن',
+        'پنج ورقه بهادار با بیشترین وزن',
+        'سایر اوراق',
+        'سایر دارایی ها',
+        'سایر دارایی\u200cها',
+        'سایر سهام',
+        'سایر',
+        'سپرده بانکی',
+        'سهام',
+        'صندوق های سرمایه گذاری',
+        'گواهی سپرده کالایی',
+        'وجه نقد',
+    }
+
     def __init__(self, url: str, portfolio_id: str = '1') -> None:
         assert portfolio_id
         super().__init__(url, portfolio_id=portfolio_id)
@@ -36,8 +53,6 @@ class MabnaDP2(BaseSite):
         if m is not None:
             d['seo_reg_no'] = m[1] or m[2]
         return d
-
-    reg_no = reg_no_from_home_info
 
     async def _json(self, path: str, **kwa: Any) -> Any:
         params: dict | None = kwa.get('params')
@@ -88,22 +103,6 @@ class MabnaDP2(BaseSite):
     async def assets_history(self) -> pl.LazyFrame:
         j = await self._json('navps/assets-chart')
         return self._chart_df(j)
-
-    _aa_keys = {
-        'اوراق',
-        'پنج سهم با بیشترین وزن',
-        'پنج ورقه بهادار با بیشترین وزن',
-        'سایر اوراق',
-        'سایر دارایی ها',
-        'سایر دارایی\u200cها',
-        'سایر سهام',
-        'سایر',
-        'سپرده بانکی',
-        'سهام',
-        'صندوق های سرمایه گذاری',
-        'گواهی سپرده کالایی',
-        'وجه نقد',
-    }
 
     async def asset_allocation(self) -> dict:
         assets: list[dict] = (await self._json('assets-classification'))[
