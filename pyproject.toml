@@ -21,15 +21,12 @@ dependencies = [
     "fipiran>=4.0.0",
     "polars>=1.41.2",
 ]
+readme = "README.md"
 [dependency-groups]
 dev = ["applog>=0.1.1", "pytest-aiohutils>=0.24.0", 'rich']
 
-[project.readme]
-file = "README.md"
-content-type = "text/markdown"
-
 [project.urls]
-Homepage = "https://github.com/5j9/iranetf"
+github = "https://github.com/5j9/iranetf"
 
 
 [tool.ruff]
